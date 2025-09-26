@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JENGKABONG Company</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{ --bg:#eef6ff; --ink:#0f2a43; --muted:#5a7794; --card:#ffffff; --accent:#2f7dd1; --accent-2:#56a3ff; --ring:#b6d7ff; }
+    *{ box-sizing:border-box }
+    html,body{ height:100%; margin:0 }
+    body{
+      font-family:"Noto Sans Thai", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 600px at 100% -10%, #dff0ff 0%, #eef6ff 50%, #eef6ff 100%),
+        linear-gradient(180deg, #f4faff 0%, #eef6ff 100%);
+      min-height:100dvh; display:flex; flex-direction:column;
+    }
+    .container{ width:min(100%,1100px); margin:0 auto; padding:24px 20px 64px }
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:12px 0 8px; position:sticky; top:0; z-index:10;
+      backdrop-filter:saturate(140%) blur(6px);
+    }
+    .brand{ display:flex; align-items:center; gap:12px }
+    .logo{ width:44px; height:44px; border-radius:14px; background:linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow:0 8px 24px rgba(47,125,209,.35); display:grid; place-items:center; color:#fff; font-weight:800; }
+    .brand h1{ font-size:18px; margin:0; letter-spacing:.3px }
+    .muted{ color:var(--muted) }
+    .back-btn{ appearance:none; border:0; padding:10px 14px; border-radius:12px; background:var(--card); color:var(--ink); font-weight:600; cursor:pointer; display:flex; align-items:center; gap:8px; box-shadow:0 4px 16px rgba(28,75,120,.12); }
+    .back-btn[hidden]{ display:none } .back-btn:focus{ outline:3px solid var(--ring) }
+    .hero{ display:grid; place-items:center; padding:48px 0 8px }
+    .panel{ width:min(920px, 100%); background:var(--card); border-radius:20px; box-shadow:0 24px 60px rgba(21,69,117,.18); padding:28px; position:relative; }
+    .panel .title{ font-size:24px; margin:0 0 12px }
+    .panel .desc{ margin:0 0 24px; color:var(--muted) }
+    .cta{ --shadow:0 16px 40px rgba(47,125,209,.35); appearance:none; border:0; padding:16px 22px; border-radius:16px; font-weight:800; letter-spacing:.3px; cursor:pointer; color:#fff; background:linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow:var(--shadow); width:100%; max-width:360px; display:block; margin-inline:auto; transition:transform .06s ease; }
+    .cta:hover{ transform:translateY(-1px) } .cta:active{ transform:translateY(0) scale(.98) }
+    .grid{ display:grid; gap:16px; grid-template-columns:repeat(2, minmax(0,1fr)) } @media (max-width:720px){ .grid{ grid-template-columns:1fr } }
+    .card{ background:var(--card); border-radius:18px; padding:18px; cursor:pointer; box-shadow:0 12px 28px rgba(23,74,120,.12); transition:transform .06s ease, box-shadow .2s ease; display:flex; gap:14px; align-items:flex-start; min-height:108px; }
+    .card:hover{ transform:translateY(-2px); box-shadow:0 16px 40px rgba(23,74,120,.18) }
+    .card .icon{ width:44px; height:44px; border-radius:12px; flex:0 0 44px; display:grid; place-items:center; color:#fff; background:linear-gradient(135deg, var(--accent), var(--accent-2)); }
+    .card h3{ margin:2px 0 6px; font-size:18px } .card p{ margin:0; color:var(--muted); font-size:14px; line-height:1.5 }
+    .section{ display:none } .section.active{ display:block }
+    .info{ background:var(--card); border-radius:18px; padding:18px; box-shadow:0 10px 30px rgba(23,74,120,.12) }
+    .kpi{ display:flex; gap:12px; flex-wrap:wrap; margin:12px 0 4px } .pill{ padding:8px 12px; border-radius:999px; background:#e8f2ff; color:#18508e; font-size:13px; font-weight:700 }
+    footer{ margin-top:auto; padding:22px 0 32px; text-align:center; color:var(--muted); font-size:13px }
+    .space{ height:16px } .space-lg{ height:28px }
+
+    /* products */
+    .prod-hero{ display:grid; grid-template-columns: 1fr 1.3fr; gap:18px; }
+    @media (max-width:900px){ .prod-hero{ grid-template-columns:1fr } }
+    .imgbox{ background:linear-gradient(135deg,#eaf3ff,#ffffff); border:1px solid #d6e8ff; border-radius:16px; height:260px; display:grid; place-items:center; }
+    .product-img{ max-width:100%; max-height:240px; object-fit:contain; }
+    .feature{ margin:0 0 12px } .feature h4{ margin:0 0 6px; font-size:16px } .feature ul{ margin:0; padding-left:18px; line-height:1.8 }
+    .warn{ background:#fff6e6; border:1px solid #ffd69b; color:#7a4b00 }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header aria-label="ส่วนหัวของเว็บไซต์">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">JK</div>
+        <div>
+          <h1>JENGKABONG Company</h1>
+          <div class="muted" style="font-size:13px"> </div>
+        </div>
+      </div>
+      <button id="back" class="back-btn" hidden aria-label="ย้อนกลับ">⟵ กลับ</button>
+    </header>
+
+    <!-- หน้าแรก -->
+    <main id="home" class="hero section active" aria-labelledby="home-title">
+      <div class="panel">
+        <h2 id="home-title" class="title">ยินดีต้อนรับสู่ JENGKABONG</h2>
+        <p class="desc">ธีมโทนฟ้าสบายตา รองรับมือถือ ใช้งานง่าย</p>
+        <div class="space"></div>
+        <button class="cta" onclick="go('menu')" aria-label="เริ่มต้นเข้าสู่เมนูหลัก">เริ่มต้น</button>
+        <div class="space-lg"></div>
+      </div>
+    </main>
+
+    <!-- เมนู 4 หัวข้อ -->
+    <section id="menu" class="section" aria-labelledby="menu-title">
+      <div class="panel">
+        <h2 id="menu-title" class="title">เลือกหัวข้อที่คุณต้องการ</h2>
+        <p class="desc">แตะการ์ดด้านล่างเพื่อเข้าสู่เนื้อหาที่เกี่ยวข้อง</p>
+        <div class="grid" role="list">
+          <article class="card" role="listitem" onclick="go('support')">
+            <div class="icon" aria-hidden="true">💬</div>
+            <div>
+              <h3>บริการหลังการขาย</h3>
+              <p>แชต/ฟอร์มการติดต่อ แจ้งเคส และติดตามผลการบริการ</p>
+            </div>
+          </article>
+          <article class="card" role="listitem" onclick="go('products')">
+            <div class="icon" aria-hidden="true">🛒</div>
+            <div>
+              <h3>สินค้า & รายละเอียดสินค้า</h3>
+              <p>หุ่นยนต์ดูแลอาการปวดหลังรุ่น WW HANDSOME</p>
+            </div>
+          </article>
+          <article class="card" role="listitem" onclick="go('about')">
+            <div class="icon" aria-hidden="true">🏢</div>
+            <div>
+              <h3>รายละเอียดบริษัท</h3>
+              <p>ข้อมูลองค์กร วิสัยทัศน์ พันธกิจ ทีมงาน และช่องทางติดต่อ</p>
+            </div>
+          </article>
+          <article class="card" role="listitem" onclick="go('tracking')">
+            <div class="icon" aria-hidden="true">📦</div>
+            <div>
+              <h3>ติดตามสถานะสินค้า</h3>
+              <p>กรอกเลขออเดอร์เพื่อตรวจสอบความคืบหน้าการจัดส่ง</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- บริการหลังการขาย -->
+    <section id="support" class="section" aria-labelledby="support-title">
+      <div class="panel">
+        <h2 id="support-title" class="title">บริการหลังการขาย</h2>
+        <p class="desc">ตัวอย่างแบบฟอร์มส่งคำขอและโต้ตอบกับทีมสนับสนุน</p>
+        <form class="info" onsubmit="event.preventDefault(); alert('ส่งคำขอแล้ว ขอบคุณค่ะ/ครับ');">
+          <label>ชื่อ-นามสกุล<br/>
+            <input required placeholder="เช่น กชกร ใจดี" style="width:100%;padding:12px 14px;border:1px solid #d6e8ff;border-radius:12px;">
+          </label>
+          <div class="space"></div>
+          <label>อีเมลสำหรับติดต่อกลับ<br/>
+            <input type="email" required placeholder="you@example.com" style="width:100%;padding:12px 14px;border:1px solid #d6e8ff;border-radius:12px;">
+          </label>
+          <div class="space"></div>
+          <label>รายละเอียดปัญหา/คำขอ<br/>
+            <textarea required rows="5" placeholder="อธิบายอาการ ปัญหา หรือความต้องการของคุณ..." style="width:100%;padding:12px 14px;border:1px solid #d6e8ff;border-radius:12px;resize:vertical"></textarea>
+          </label>
+          <div class="space"></div>
+          <button class="cta" type="submit">ส่งคำขอ</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- สินค้า: WW HANDSOME -->
+    <section id="products" class="section" aria-labelledby="products-title">
+      <div class="panel">
+        <h2 id="products-title" class="title">สินค้า & รายละเอียดสินค้า</h2>
+        <p class="desc">สินค้ามี 1 รายการ — <strong>WW HANDSOME</strong> : หุ่นยนต์ผู้ช่วยดูแลอาการปวดหลัง</p>
+
+        <div class="prod-hero">
+          <div class="imgbox">
+            <!-- ใส่ภาพจริง: อัปโหลด robot.jpg ไว้โฟลเดอร์เดียวกับ index.html -->
+            <img src="robot.jpg" alt="WW HANDSOME – หุ่นยนต์ดูแลสุขภาพหลัง" class="product-img">
+          </div>
+          <div class="info">
+            <h3 style="margin-top:0">WW HANDSOME — หุ่นยนต์ดูแลสุขภาพหลัง</h3>
+            <p class="muted" style="margin-top:6px">คาแรกเตอร์: อบอุ่น กวนเล็กน้อย ฉลาด และ “โวยวาย แฮนซัม” ตามชื่อ</p>
+            <div class="kpi" style="margin-top:10px">
+              <span class="pill">ผู้ช่วยออกกำลังกาย</span>
+              <span class="pill">AI Assistant</span>
+              <span class="pill">Fall Detection</span>
+              <span class="pill">Biosensor</span>
+            </div>
+            <!-- ราคา -->
+            <p style="font-size:18px; font-weight:700; color:#0f2a43; margin:12px 0 0;">
+              ราคา: 85,900 บาท
+            </p>
+            <!-- ปุ่มขอใบเสนอราคา ถูกลบตามคำขอ -->
+          </div>
+        </div>
+
+        <div class="space-lg"></div>
+
+        <div class="feature">
+          <h4>1) ช่วยบริหารร่างกาย / ออกกำลังกาย</h4>
+          <ul>
+            <li>แนะนำท่าบริหารที่ถูกต้อง</li>
+            <li>มี <em>Motion Sensor</em> ตรวจจับท่าทาง ให้ฟีดแบ็กด้วยเสียง/ข้อความ/แอนิเมชันเมื่อทำผิด</li>
+            <li>จัดโปรแกรมออกกำลังกายให้เหมาะสมตามอายุและสุขภาพ</li>
+          </ul>
+        </div>
+
+        <div class="feature">
+          <h4>2) ระบบเตือนภัย & โทรฉุกเฉิน</h4>
+          <ul>
+            <li>ตรวจจับการล้ม (<em>Fall Detection</em>)</li>
+            <li>โทรหรือส่งสัญญาณถึงญาติ/โรงพยาบาล พร้อมพิกัดและข้อมูลสัญญาณชีพ</li>
+            <li>มีไซเรนและไฟกระพริบสำหรับสถานการณ์ฉุกเฉิน</li>
+          </ul>
+        </div>
+
+        <div class="feature">
+          <h4>3) สนทนา / ผู้ช่วยอัจฉริยะ (AI Assistant)</h4>
+          <ul>
+            <li>โต้ตอบ พูดคุย ตอบคำถามทั่วไป น้ำเสียงอบอุ่นกวน ๆ สไตล์ “แฮนซัม”</li>
+            <li>แจ้งเตือนกินยา นัดพบหมอ และนัดหมายอื่น ๆ ผ่านแอปหรือจอที่ตัวหุ่น</li>
+            <li>โหมดให้กำลังใจ/พูดคุยคลายเหงา</li>
+          </ul>
+        </div>
+
+        <div class="feature">
+          <h4>4) ตรวจสุขภาพเบื้องต้น (ไม่รุกล้ำ)</h4>
+          <ul>
+            <li>สแกนด้วย Infrared / AI Camera / Biosensor</li>
+            <li>อุณหภูมิร่างกาย, ความดัน, อัตราการเต้นหัวใจ, SpO₂</li>
+            <li>วิเคราะห์เบื้องต้นและชี้สภาวะเสี่ยงเมื่อพบความผิดปกติ</li>
+          </ul>
+        </div>
+
+        <div class="feature">
+          <h4>5) ช่วยยกของ & เคลื่อนย้ายสิ่งของ</h4>
+          <ul>
+            <li>แขนกล (<em>Robotic Arm</em>)</li>
+            <li>ยกของได้ในระดับที่ปลอดภัยสำหรับผู้ใช้</li>
+          </ul>
+        </div>
+
+        <div class="feature">
+          <h4>6) ตรวจสอบการนั่ง / ปรับท่าทาง</h4>
+          <ul>
+            <li>มี Pressure Sensor และกล้องตรวจท่านั่ง</li>
+            <li>แจ้งเตือนเมื่อนั่งผิดท่า พร้อมคำแนะนำการปรับท่า</li>
+          </ul>
+        </div>
+
+        <div class="info warn">
+          <h4 style="margin:0 0 8px">ข้อจำกัดและการจัดการความเสี่ยง</h4>
+          <ul style="margin:0; padding-left:18px; line-height:1.8">
+            <li><strong>ความเป็นส่วนตัว:</strong> กล้อง/ข้อมูลสุขภาพต้องเข้ารหัส ผู้ใช้สามารถปิดกล้องหรือเลือกใช้ IMU/wearable แทนได้</li>
+            <li><strong>ความปลอดภัยทางกาย:</strong> กลไกช่วยยกมีเซ็นเซอร์จำกัดระยะและปุ่มหยุดฉุกเฉินเพื่อป้องกันการหนีบ/บาดเจ็บ</li>
+            <li><strong>ข้อจำกัดทางการแพทย์:</strong> เป็นผู้ช่วย ไม่ใช่อุปกรณ์การแพทย์ระดับสูง—แนะนำทำงานร่วมกับบุคลากรทางการแพทย์เมื่อจำเป็น</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- เกี่ยวกับบริษัท -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="panel">
+        <h2 id="about-title" class="title">รายละเอียดบริษัท</h2>
+        <p class="desc" style="font-weight:700; color:#0f2a43;">
+          คุณภาพชีวิตที่ดี เริ่มต้นด้วยสุขภาพที่แข็งแรงและปลอดภัย
+        </p>
+        <div class="info">
+          <p>บริษัทของเราเป็นผู้ให้บริการครบวงจรที่มุ่งเน้นการดูแลและแก้ปัญหาปวดหลังสำหรับผู้สูงอายุ ผ่านบริการที่ผสานทั้งการให้คำปรึกษาจากผู้เชี่ยวชาญด้านสุขภาพ การจัดจำหน่ายอุปกรณ์ช่วยทุ่นแรง อุปกรณ์ช่วยแก้ปัญหาสุขภาพของผู้สูงอายุ เครื่องมือกายภาพบำบัด การออกแบบโปรแกรมฟื้นฟูที่เหมาะสมรายบุคคล และการให้คำแนะนำด้านการใช้ชีวิตประจำวันเพื่อลดอาการปวดหลัง</p>
+          <p>บริษัทมุ่งมั่นในการพัฒนานวัตกรรมและการให้บริการที่เข้าถึงง่าย เพื่อช่วยให้ผู้สูงอายุสามารถเคลื่อนไหวได้สะดวกขึ้น มีสุขภาพแข็งแรง และใช้ชีวิตประจำวันได้อย่างมั่นใจ</p>
+          <ul style="margin:8px 0 0; padding-left:18px; line-height:1.8">
+            <li>ให้คำปรึกษาโดยผู้เชี่ยวชาญด้านสุขภาพและเวชศาสตร์ฟื้นฟู</li>
+            <li>จำหน่ายอุปกรณ์ช่วยทุ่นแรงและเครื่องมือกายภาพบำบัด</li>
+            <li>ออกแบบโปรแกรมฟื้นฟูเฉพาะบุคคล</li>
+            <li>แนะนำการใช้ชีวิตประจำวันเพื่อลดอาการปวดหลัง</li>
+          </ul>
+          <div class="space"></div>
+          <p><strong>ติดต่อเรา:</strong> 02-123-4567 • contact@example.com • Line OA: @jengkabong</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ติดตามสถานะ -->
+    <section id="tracking" class="section" aria-labelledby="tracking-title">
+      <div class="panel">
+        <h2 id="tracking-title" class="title">ติดตามสถานะสินค้า</h2>
+        <p class="desc">กรอกเลขคำสั่งซื้อเพื่อตรวจสอบสถานะ (ตัวอย่างจำลอง)</p>
+        <form class="info" onsubmit="event.preventDefault(); mockTrack()">
+          <label>เลขคำสั่งซื้อ (เช่น ORD123456)<br/>
+            <input id="ord" required pattern="[A-Za-z0-9-]{6,}" placeholder="ORD123456" style="width:100%;padding:12px 14px;border:1px solid #d6e8ff;border-radius:12px;">
+          </label>
+          <div class="space"></div>
+          <button class="cta" type="submit">ตรวจสอบสถานะ</button>
+          <div class="space"></div>
+          <div id="track-result" class="info" style="display:none"></div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="y"></span> JENGKABONG Company. ตัวอย่างเท็มเพลจเพื่อการศึกษา/ต่อยอด
+    </footer>
+  </div>
+
+  <script>
+    const sections = ["home","menu","support","products","about","tracking"];
+    const backBtn = document.getElementById('back');
+
+    function show(id){
+      sections.forEach(s => document.getElementById(s).classList.toggle('active', s===id));
+      backBtn.hidden = (id === 'home');
+      if(id === 'menu'){ backBtn.setAttribute('aria-label','ย้อนกลับไปหน้าแรก'); backBtn.onclick = () => go('home'); }
+      else{ backBtn.setAttribute('aria-label','ย้อนกลับไปหน้าเมนู'); backBtn.onclick = () => go('menu'); }
+      if (location.hash !== '#'+id) history.replaceState(null, '', '#'+id);
+    }
+    function go(id){ show(id); }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('y').textContent = new Date().getFullYear();
+      const hash = (location.hash||'').replace('#','');
+      if (sections.includes(hash)) show(hash); else show('home');
+    });
+
+    function mockTrack(){
+      const el = document.getElementById('track-result');
+      const code = document.getElementById('ord').value.trim().toUpperCase();
+      const statuses = [
+        {label:'รับคำสั่งซื้อแล้ว', time:'วันนี้ 09:21'},
+        {label:'จัดเตรียมสินค้า',   time:'วันนี้ 12:05'},
+        {label:'นำส่งให้ขนส่ง',     time:'วันนี้ 16:40'},
+        {label:'กำลังขนส่ง',        time:'พรุ่งนี้ ~12:00'}
+      ];
+      el.style.display='block';
+      el.innerHTML = `
+        <div class="kpi">
+          <span class="pill">ออเดอร์: ${code}</span>
+          <span class="pill" style="background:#e9fbf3;color:#0b6a46">สถานะล่าสุด: กำลังขนส่ง</span>
+        </div>
+        <ol style="margin:8px 0 0; padding-left:18px; line-height:1.8">
+          ${statuses.map(s=>`<li><strong>${s.label}</strong> — <span class="muted">${s.time}</span></li>`).join('')}
+        </ol>
+      `;
+    }
+  </script>
+</body>
+</html>
